@@ -661,8 +661,7 @@ async function buscarProposicoes() {
   });
 
   if (!response.ok) {
-    console.error(`❌ Erro HTTP: ${response.status} ${response.statusText}`);
-    return [];
+    throw new Error(`Erro HTTP: ${response.status} ${response.statusText}`);
   }
 
   const html = await response.text();
